@@ -2,7 +2,7 @@ name: CI/CD Pipeline
 
 on:
   push:
-    branches: [main, development]
+    branches: [main, develop]
   pull_request:
     branches: [main]
 
@@ -219,7 +219,7 @@ jobs:
   build-and-push:
     needs: [integration-test]
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/development')
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
 
     steps:
       - uses: actions/checkout@v3
@@ -255,7 +255,7 @@ jobs:
   deploy-staging:
     needs: build-and-push
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/development'
+    if: github.ref == 'refs/heads/develop'
     environment: staging
 
     steps:
